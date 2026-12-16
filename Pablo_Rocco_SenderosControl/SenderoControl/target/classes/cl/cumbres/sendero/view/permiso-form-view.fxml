@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.cumbres.sendero.controller.PermisoFormController"
+      styleClass="formulario" stylesheets="@estilos.css"
+      spacing="14.0" prefWidth="960.0">
+    <padding>
+        <Insets bottom="18.0" left="22.0" right="22.0" top="18.0"/>
+    </padding>
+
+    <VBox spacing="2.0">
+        <Label fx:id="lblTitulo" styleClass="titulo-formulario"/>
+        <Label styleClass="texto-secundario" text="Los campos marcados con * son obligatorios. Al elegir la zona solo se habilitan sus datos propios."/>
+    </VBox>
+
+    <HBox spacing="16.0">
+        <TitledPane collapsible="false" styleClass="seccion" text="Datos del permiso" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="135.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" prefWidth="230.0"/>
+                </columnConstraints>
+                <Label text="Zona *" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbZona" maxWidth="Infinity" promptText="Seleccione la zona" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Código *" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: ED-0015" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Fecha de ingreso *" GridPane.rowIndex="2"/>
+                <DatePicker fx:id="dpFecha" maxWidth="Infinity" promptText="dd-mm-aaaa" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Personas (1-12) *" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtPersonas" promptText="Cantidad de personas" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Guardaparque *" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtGuardaparque" promptText="Nombre del guardaparque de turno" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label text="Turno *" GridPane.rowIndex="5"/>
+                <ComboBox fx:id="cmbTurno" maxWidth="Infinity" promptText="Seleccione el turno" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Estado" GridPane.rowIndex="6"/>
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            </GridPane>
+        </TitledPane>
+
+        <TitledPane collapsible="false" styleClass="seccion" text="Visitante responsable" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <VBox spacing="10.0">
+                <RadioButton fx:id="rbExistente" selected="true" text="Visitante ya registrado">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="grupoVisitante"/>
+                    </toggleGroup>
+                </RadioButton>
+                <ComboBox fx:id="cmbVisitante" maxWidth="Infinity" promptText="Seleccione un visitante"/>
+                <RadioButton fx:id="rbNuevo" text="Registrar un nuevo visitante" toggleGroup="$grupoVisitante"/>
+                <GridPane hgap="10.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120.0"/>
+                        <ColumnConstraints hgrow="ALWAYS" prefWidth="220.0"/>
+                    </columnConstraints>
+                    <Label text="RUT *" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Nombre completo *" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNombre" promptText="Nombre y apellidos" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Teléfono *" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+            </VBox>
+        </TitledPane>
+    </HBox>
+
+    <HBox spacing="16.0">
+        <TitledPane fx:id="panePrincipiante" collapsible="false" prefWidth="300.0" styleClass="seccion" text="Zona principiante (ED)" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="140.0"/>
+                </columnConstraints>
+                <Label text="Duración (1-10 h) *" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtDuracion" promptText="Horas" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Dificultad *" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbDificultad" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label styleClass="texto-tarifa" text="\$4.000 por persona" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+            </GridPane>
+        </TitledPane>
+
+        <TitledPane fx:id="paneIntermedia" collapsible="false" prefWidth="300.0" styleClass="seccion" text="Zona intermedia (C)" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="140.0"/>
+                </columnConstraints>
+                <Label text="Noches (1-3) *" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtNoches" promptText="Noches" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Camping *" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbCamping" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <CheckBox fx:id="chkEquipoIntermedio" text="Equipo obligatorio revisado" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+                <Label fx:id="lblEquipoIntermedio" styleClass="texto-equipo" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+                <Label styleClass="texto-tarifa" text="\$6.000 por persona + $3.500 por persona por noche" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="4"/>
+            </GridPane>
+        </TitledPane>
+
+        <TitledPane fx:id="paneProfesional" collapsible="false" prefWidth="300.0" styleClass="seccion" text="Zona profesional (AP)" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <GridPane hgap="10.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="110.0"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="140.0"/>
+                </columnConstraints>
+                <Label text="Días (1-5) *" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtDias" promptText="Días de expedición" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Guía certificado *" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbGuia" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <CheckBox fx:id="chkEquipoProfesional" text="Equipo obligatorio revisado" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+                <Label fx:id="lblEquipoProfesional" styleClass="texto-equipo" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+                <Label styleClass="texto-tarifa" text="\$18.000 por persona + $25.000 si no lleva guía certificado" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="4"/>
+            </GridPane>
+        </TitledPane>
+    </HBox>
+
+    <HBox styleClass="barra-valor" alignment="CENTER_LEFT" spacing="12.0">
+        <Label styleClass="etiqueta-valor" text="Valor del permiso:"/>
+        <Label fx:id="lblValor" styleClass="valor-permiso" text="—"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button cancelButton="true" onAction="#cancelar" text="Cancelar"/>
+        <Button defaultButton="true" onAction="#guardar" styleClass="boton-primario" text="Guardar"/>
+    </HBox>
+</VBox>
